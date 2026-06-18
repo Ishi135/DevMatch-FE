@@ -6,6 +6,7 @@ import Signup from './pages/Signup'
 import Feed from './pages/Feed'
 import Connections from './pages/Connections'
 import Requests from './pages/Requests'
+import Profile from './pages/Profile'
 
 // Placeholder pages for sprints 3-6
 const ComingSoon = ({ label }) => (
@@ -32,7 +33,7 @@ const App = () => (
           <ProtectedRoute><Requests /></ProtectedRoute>
         } />
         <Route path="/profile" element={
-          <ProtectedRoute><ComingSoon label="Profile" /></ProtectedRoute>
+          <ProtectedRoute><Profile /></ProtectedRoute>
         } />
         <Route path="/chat/:userId" element={
           <ProtectedRoute><ComingSoon label="Chat" /></ProtectedRoute>
