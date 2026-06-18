@@ -7,7 +7,7 @@ const getToken = () =>
 
 export const getSocket = () => {
   if (!socket) {
-    socket = io('http://localhost:3000', {
+    socket = io(import.meta.env.VITE_API_URL || 'http://localhost:3000', {
       auth: { token: getToken() },
       withCredentials: true,
     })

@@ -12,6 +12,7 @@ import Profile from './pages/Profile'
 import Chat from './pages/Chat'
 import { getSocket, disconnectSocket } from './utils/socket'
 import { addUnread } from './redux/chatSlice'
+import ErrorBoundary from './components/ErrorBoundary'
 
 const AppShell = () => {
   const user     = useSelector(state => state.user)
@@ -36,6 +37,7 @@ const AppShell = () => {
   return (
     <div className="min-h-screen bg-gray-950 flex flex-col">
       <Navbar />
+      <ErrorBoundary>
       <Routes>
         <Route path="/login"   element={<Login />} />
         <Route path="/signup"  element={<Signup />} />
@@ -58,6 +60,7 @@ const AppShell = () => {
 
         <Route path="*" element={<Navigate to="/feed" replace />} />
       </Routes>
+      </ErrorBoundary>
     </div>
   )
 }

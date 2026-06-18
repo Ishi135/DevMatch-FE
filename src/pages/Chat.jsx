@@ -99,7 +99,15 @@ const Chat = () => {
 
       {/* Messages */}
       <div className="flex-1 overflow-y-auto flex flex-col gap-2 mb-4 min-h-0">
-        {loading && <p className="text-gray-500 text-sm text-center mt-8">Loading messages…</p>}
+        {loading && (
+          <div className="flex flex-col gap-3 mt-4">
+            {[...Array(5)].map((_, i) => (
+              <div key={i} className={`flex ${i % 2 === 0 ? 'justify-start' : 'justify-end'}`}>
+                <div className={`h-10 rounded-2xl animate-pulse bg-gray-800 ${i % 2 === 0 ? 'w-48' : 'w-36'}`} />
+              </div>
+            ))}
+          </div>
+        )}
         {error   && <p className="text-red-400  text-sm text-center mt-8">{error}</p>}
 
         {!loading && messages.length === 0 && !error && (

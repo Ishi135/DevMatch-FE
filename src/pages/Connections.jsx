@@ -27,8 +27,20 @@ const Connections = () => {
   }, [])
 
   if (loading) return (
-    <div className="flex-1 flex items-center justify-center">
-      <p className="text-gray-400">Loading connections…</p>
+    <div className="flex-1 px-6 py-8 max-w-5xl mx-auto w-full">
+      <div className="h-8 w-48 bg-gray-800 rounded-lg mb-6 animate-pulse" />
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {[...Array(6)].map((_, i) => (
+          <div key={i} className="bg-gray-900 rounded-2xl overflow-hidden animate-pulse">
+            <div className="h-40 bg-gray-800" />
+            <div className="p-4 space-y-2">
+              <div className="h-4 bg-gray-700 rounded w-2/3" />
+              <div className="h-3 bg-gray-700 rounded w-full" />
+              <div className="h-8 bg-gray-700 rounded-xl mt-3" />
+            </div>
+          </div>
+        ))}
+      </div>
     </div>
   )
 
