@@ -1,21 +1,43 @@
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import { useEffect } from 'react'
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom'
+import { useDispatch, useSelector } from 'react-redux'
 import Navbar from './components/Navbar'
 import ProtectedRoute from './components/ProtectedRoute'
 import Login from './pages/Login'
 import Signup from './pages/Signup'
 import Feed from './pages/Feed'
+import Connections from './pages/Connections'
+import Requests from './pages/Requests'
+import Profile from './pages/Profile'
+import Chat from './pages/Chat'
+import { getSocket, disconnectSocket } from './utils/socket'
+import { addUnread } from './redux/chatSlice'
+import ErrorBoundary from './components/ErrorBoundary'
 
-// Placeholder pages for sprints 3-6
-const ComingSoon = ({ label }) => (
-  <div className="min-h-screen bg-gray-950 flex items-center justify-center">
-    <p className="text-gray-400 text-xl">{label} — coming soon</p>
-  </div>
-)
+const AppShell = () => {
+  const user     = useSelector(state => state.user)
+  const dispatch = useDispatch()
+  const location = useLocation()
 
-const App = () => (
-  <BrowserRouter>
+  useEffect(() => {
+    if (!user) { disconnectSocket(); return }
+
+    const socket = getSocket()
+
+    const handleReceive = ({ fromUserId, message, timestamp }) => {
+      // if user is currently on the chat page for this sender, Chat.jsx handles it
+      if (location.pathname === `/chat/${fromUserId}`) return
+      dispatch(addUnread(fromUserId))
+    }
+
+    socket.on('receive_message', handleReceive)
+    return () => socket.off('receive_message', handleReceive)
+  }, [user, location.pathname])
+
+  return (
     <div className="min-h-screen bg-gray-950 flex flex-col">
       <Navbar />
+      <ErrorBoundary>
       <Routes>
         <Route path="/login"   element={<Login />} />
         <Route path="/signup"  element={<Signup />} />
@@ -24,21 +46,28 @@ const App = () => (
           <ProtectedRoute><Feed /></ProtectedRoute>
         } />
         <Route path="/connections" element={
-          <ProtectedRoute><ComingSoon label="Connections" /></ProtectedRoute>
+          <ProtectedRoute><Connections /></ProtectedRoute>
         } />
         <Route path="/requests" element={
-          <ProtectedRoute><ComingSoon label="Requests" /></ProtectedRoute>
+          <ProtectedRoute><Requests /></ProtectedRoute>
         } />
         <Route path="/profile" element={
-          <ProtectedRoute><ComingSoon label="Profile" /></ProtectedRoute>
+          <ProtectedRoute><Profile /></ProtectedRoute>
         } />
         <Route path="/chat/:userId" element={
-          <ProtectedRoute><ComingSoon label="Chat" /></ProtectedRoute>
+          <ProtectedRoute><Chat /></ProtectedRoute>
         } />
 
         <Route path="*" element={<Navigate to="/feed" replace />} />
       </Routes>
+      </ErrorBoundary>
     </div>
+  )
+}
+
+const App = () => (
+  <BrowserRouter>
+    <AppShell />
   </BrowserRouter>
 )
 
