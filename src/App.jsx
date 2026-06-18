@@ -3,6 +3,7 @@ import Navbar from './components/Navbar'
 import ProtectedRoute from './components/ProtectedRoute'
 import Login from './pages/Login'
 import Signup from './pages/Signup'
+import Feed from './pages/Feed'
 
 // Placeholder pages for sprints 3-6
 const ComingSoon = ({ label }) => (
@@ -20,7 +21,7 @@ const App = () => (
         <Route path="/signup"  element={<Signup />} />
 
         <Route path="/feed" element={
-          <ProtectedRoute><ComingSoon label="Feed" /></ProtectedRoute>
+          <ProtectedRoute><Feed /></ProtectedRoute>
         } />
         <Route path="/connections" element={
           <ProtectedRoute><ComingSoon label="Connections" /></ProtectedRoute>
