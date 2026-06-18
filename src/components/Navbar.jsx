@@ -2,11 +2,15 @@ import { useDispatch, useSelector } from 'react-redux'
 import { Link, useNavigate } from 'react-router-dom'
 import { removeUser } from '../redux/userSlice'
 import api from '../utils/api'
+import { resetFeed } from '../redux/feedSlice'
+import { setConnections, setRequests } from '../redux/connectionSlice'
 
 const Navbar = () => {
-  const user = useSelector(state => state.user)
-  const dispatch = useDispatch()
-  const navigate = useNavigate()
+  const user        = useSelector(state => state.user)
+  const connCount   = useSelector(state => state.connections.connections.length)
+  const reqCount    = useSelector(state => state.connections.requests.length)
+  const dispatch    = useDispatch()
+  const navigate    = useNavigate()
 
   const handleLogout = async () => {
     try {
@@ -15,6 +19,9 @@ const Navbar = () => {
       // ignore — clear client state regardless
     }
     dispatch(removeUser())
+    dispatch(resetFeed())
+    dispatch(setConnections([]))
+    dispatch(setRequests([]))
     navigate('/login')
   }
 
@@ -27,8 +34,22 @@ const Navbar = () => {
       {user && (
         <div className="flex items-center gap-6">
           <Link to="/feed"        className="hover:text-pink-400 transition-colors text-sm font-medium">Feed</Link>
-          <Link to="/connections" className="hover:text-pink-400 transition-colors text-sm font-medium">Connections</Link>
-          <Link to="/requests"    className="hover:text-pink-400 transition-colors text-sm font-medium">Requests</Link>
+          <Link to="/connections" className="relative hover:text-pink-400 transition-colors text-sm font-medium">
+            Connections
+            {connCount > 0 && (
+              <span className="absolute -top-2 -right-3 bg-pink-500 text-white text-xs w-4 h-4 rounded-full flex items-center justify-center leading-none">
+                {connCount > 9 ? '9+' : connCount}
+              </span>
+            )}
+          </Link>
+          <Link to="/requests"    className="relative hover:text-pink-400 transition-colors text-sm font-medium">
+            Requests
+            {reqCount > 0 && (
+              <span className="absolute -top-2 -right-3 bg-pink-500 text-white text-xs w-4 h-4 rounded-full flex items-center justify-center leading-none">
+                {reqCount > 9 ? '9+' : reqCount}
+              </span>
+            )}
+          </Link>
           <Link to="/profile"     className="hover:text-pink-400 transition-colors text-sm font-medium">Profile</Link>
 
           <div className="flex items-center gap-3 ml-4 border-l border-gray-700 pl-4">

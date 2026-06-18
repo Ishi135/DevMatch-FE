@@ -4,6 +4,8 @@ import ProtectedRoute from './components/ProtectedRoute'
 import Login from './pages/Login'
 import Signup from './pages/Signup'
 import Feed from './pages/Feed'
+import Connections from './pages/Connections'
+import Requests from './pages/Requests'
 
 // Placeholder pages for sprints 3-6
 const ComingSoon = ({ label }) => (
@@ -24,10 +26,10 @@ const App = () => (
           <ProtectedRoute><Feed /></ProtectedRoute>
         } />
         <Route path="/connections" element={
-          <ProtectedRoute><ComingSoon label="Connections" /></ProtectedRoute>
+          <ProtectedRoute><Connections /></ProtectedRoute>
         } />
         <Route path="/requests" element={
-          <ProtectedRoute><ComingSoon label="Requests" /></ProtectedRoute>
+          <ProtectedRoute><Requests /></ProtectedRoute>
         } />
         <Route path="/profile" element={
           <ProtectedRoute><ComingSoon label="Profile" /></ProtectedRoute>
