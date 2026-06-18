@@ -4,6 +4,8 @@ import { removeUser } from '../redux/userSlice'
 import api from '../utils/api'
 import { resetFeed } from '../redux/feedSlice'
 import { setConnections, setRequests } from '../redux/connectionSlice'
+import { resetChat } from '../redux/chatSlice'
+import { disconnectSocket } from '../utils/socket'
 
 const Navbar = () => {
   const user        = useSelector(state => state.user)
@@ -18,10 +20,12 @@ const Navbar = () => {
     } catch {
       // ignore — clear client state regardless
     }
+    disconnectSocket()
     dispatch(removeUser())
     dispatch(resetFeed())
     dispatch(setConnections([]))
     dispatch(setRequests([]))
+    dispatch(resetChat())
     navigate('/login')
   }
 

@@ -7,6 +7,7 @@ import api from '../utils/api'
 const Connections = () => {
   const dispatch     = useDispatch()
   const connections  = useSelector(state => state.connections.connections)
+  const unreadCounts = useSelector(state => state.chat.unreadCounts)
   const [loading, setLoading] = useState(false)
   const [error, setError]     = useState('')
 
@@ -78,9 +79,14 @@ const Connections = () => {
 
               <Link
                 to={`/chat/${user._id}`}
-                className="block w-full text-center bg-pink-600 hover:bg-pink-700 text-white text-sm font-semibold py-2 rounded-xl transition-colors"
+                className="relative flex items-center justify-center gap-2 w-full bg-pink-600 hover:bg-pink-700 text-white text-sm font-semibold py-2 rounded-xl transition-colors"
               >
                 Message
+                {unreadCounts[user._id] > 0 && (
+                  <span className="bg-white text-pink-600 text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center leading-none">
+                    {unreadCounts[user._id] > 9 ? '9+' : unreadCounts[user._id]}
+                  </span>
+                )}
               </Link>
             </div>
           </div>
