@@ -1,0 +1,44 @@
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import Navbar from './components/Navbar'
+import ProtectedRoute from './components/ProtectedRoute'
+import Login from './pages/Login'
+import Signup from './pages/Signup'
+
+// Placeholder pages for sprints 3-6
+const ComingSoon = ({ label }) => (
+  <div className="min-h-screen bg-gray-950 flex items-center justify-center">
+    <p className="text-gray-400 text-xl">{label} — coming soon</p>
+  </div>
+)
+
+const App = () => (
+  <BrowserRouter>
+    <div className="min-h-screen bg-gray-950 flex flex-col">
+      <Navbar />
+      <Routes>
+        <Route path="/login"   element={<Login />} />
+        <Route path="/signup"  element={<Signup />} />
+
+        <Route path="/feed" element={
+          <ProtectedRoute><ComingSoon label="Feed" /></ProtectedRoute>
+        } />
+        <Route path="/connections" element={
+          <ProtectedRoute><ComingSoon label="Connections" /></ProtectedRoute>
+        } />
+        <Route path="/requests" element={
+          <ProtectedRoute><ComingSoon label="Requests" /></ProtectedRoute>
+        } />
+        <Route path="/profile" element={
+          <ProtectedRoute><ComingSoon label="Profile" /></ProtectedRoute>
+        } />
+        <Route path="/chat/:userId" element={
+          <ProtectedRoute><ComingSoon label="Chat" /></ProtectedRoute>
+        } />
+
+        <Route path="*" element={<Navigate to="/feed" replace />} />
+      </Routes>
+    </div>
+  </BrowserRouter>
+)
+
+export default App
